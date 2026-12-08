@@ -1,1 +1,35 @@
 
+name: Build Tear of Death CIA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install devkitARM
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Build 3DS homebrew
+        uses: docker://devkitpro/devkitarm:latest
+        with:
+          entrypoint: /bin/bash
+          args: -c "cd source && make"
+
+      - name: Upload build files
+        uses: actions/upload-artifact@v4
+        with:
+          name: tear-of-death-build
+          path: |
+            source/*.3dsx
+            source/*.elf
+
