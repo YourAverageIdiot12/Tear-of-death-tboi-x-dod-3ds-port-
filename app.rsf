@@ -1,0 +1,10 @@
+
+basic:
+  title       : Tear of Death
+  product_code: CTR-H-TOD1
+  company_code: 00
+  region      : USA
+  version     : 1.0.0
+
+Option:
+  EnableCrypt: false
